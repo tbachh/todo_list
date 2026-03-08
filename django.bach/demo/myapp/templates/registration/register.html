@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng ký</title>
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .wrapper {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box {
+            width: 480px;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+        }
+
+        .box h2 {
+            text-align: center;
+            color: #42b72a;
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 14px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        .box input:focus {
+            outline: none;
+            border-color: #42b72a;
+        }
+
+        .box button {
+            width: 100%;
+            padding: 15px;
+            background: #42b72a;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .box button:hover {
+            background: #36a420;
+        }
+
+        .errorlist {
+            color: red;
+            font-size: 14px;
+            list-style: none;
+            padding: 0;
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .link a {
+            text-decoration: none;
+            color: #1877f2;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="wrapper">
+    <div class="box">
+        <h2>Đăng ký</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            {{ form.username.errors }}
+            {{ form.username }}
+
+            {{ form.password1.errors }}
+            {{ form.password1 }}
+
+            {{ form.password2.errors }}
+            {{ form.password2 }}
+
+            <button type="submit">Tạo tài khoản</button>
+        </form>
+
+        <div class="link">
+            <a href="{% url 'myapp:login' %}">← Quay lại đăng nhập</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>
